@@ -460,6 +460,19 @@ section { position: relative; }
   align-self: stretch;
   min-height: 320px;
 }
+/* faixa preta atrás do busto, na largura toda do hero: escurece junto com o pé da foto e fica
+   preta sólida daí pra baixo, senão o fim da imagem aparece contra a cena do quadro */
+.hero__imagem::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -100vw;
+  right: -100vw;
+  bottom: calc(-1.4rem - 600px);
+  height: calc(600px + 170px);
+  background: linear-gradient(0deg, var(--preto) 600px, transparent 100%);
+  pointer-events: none;
+}
 .hero__imagem img {
   position: absolute;
   right: 0;
@@ -1088,13 +1101,17 @@ section { position: relative; }
     height: auto;
     margin-block: -0.5rem -2rem;
   }
+  .hero__imagem::before {
+    bottom: calc(2rem - 600px);
+    height: calc(600px + 130px);
+  }
   .hero__imagem img {
     position: relative;
     display: block;
     width: min(100%, 420px);
     margin-inline: auto;
   }
-  .hero__corpo { position: relative; }
+  .hero__corpo { position: relative; z-index: 1; }
   .hero__acoes .btn { flex: 1 1 100%; }
 
   .selos { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
